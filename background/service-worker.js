@@ -152,6 +152,9 @@ chrome.runtime.onStartup.addListener(async () => {
   setupContextMenus();
 });
 
+// Refresh toolbar icon and badge state on service worker wake-up
+updateAllTabsVisualStatus().catch(() => {});
+
 // Context Menus & Keyboard Shortcut Handler
 function setupContextMenus() {
   if (!chrome.contextMenus) return;
@@ -282,38 +285,143 @@ async function setupAlarm() {
   });
 }
 
-// Update Extension Toolbar Badge
-function updateBadge(tabId, count) {
-  if (!tabId || tabId < 0) return;
-  const countStr = count > 0 ? (count > 999 ? '999+' : String(count)) : '';
+// Icons for Active vs Paused/Disabled Protection
+const ICONS_ACTIVE = {
+  16: 'icons/icon16.png',
+  32: 'icons/icon32.png',
+  48: 'icons/icon48.png',
+  128: 'icons/icon128.png'
+};
+
+const ICONS_PAUSED = {
+  16: 'icons/icon_off16.png',
+  32: 'icons/icon_off32.png',
+  48: 'icons/icon_off48.png',
+  128: 'icons/icon_off128.png'
+};
+
+// Update Visual Icon & Badge Status for a specific tab
+async function updateTabVisualStatus(tabId, url) {
+  if (!tabId || tabId <= 0) return;
   try {
-    chrome.action.setBadgeText({ tabId, text: countStr }, () => {
-      if (chrome.runtime.lastError) {}
-    });
-    chrome.action.setBadgeBackgroundColor({ tabId, color: '#00b4d8' }, () => {
-      if (chrome.runtime.lastError) {}
-    });
+    const { shield_enabled = true, whitelist = [] } = await chrome.storage.local.get(['shield_enabled', 'whitelist']);
+
+    // 1. If shield is disabled globally
+    if (!shield_enabled) {
+      chrome.action.setIcon({ tabId, path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeText({ tabId, text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeBackgroundColor({ tabId, color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
+      if (typeof chrome.action.setBadgeTextColor === 'function') {
+        chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      }
+      chrome.action.setTitle({ tabId, title: 'SpeedShield: Protection Disabled Globally' }, () => { if (chrome.runtime.lastError) {} });
+      return;
+    }
+
+    // 2. Check if the tab domain is whitelisted
+    let domain = '';
+    let isWhitelisted = false;
+    if (url) {
+      try {
+        const u = new URL(url);
+        domain = u.hostname.toLowerCase();
+        if (domain && whitelist.includes(domain)) {
+          isWhitelisted = true;
+        }
+      } catch (e) {}
+    }
+    if (!domain) {
+      try {
+        const tab = await chrome.tabs.get(tabId);
+        if (tab && tab.url) {
+          const u = new URL(tab.url);
+          domain = u.hostname.toLowerCase();
+          if (domain && whitelist.includes(domain)) {
+            isWhitelisted = true;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (isWhitelisted) {
+      chrome.action.setIcon({ tabId, path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeText({ tabId, text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeBackgroundColor({ tabId, color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
+      if (typeof chrome.action.setBadgeTextColor === 'function') {
+        chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      }
+      chrome.action.setTitle({ tabId, title: `SpeedShield: Protection Paused on ${domain}` }, () => { if (chrome.runtime.lastError) {} });
+      return;
+    }
+
+    // 3. Protection Active on this tab!
+    chrome.action.setIcon({ tabId, path: ICONS_ACTIVE }, () => { if (chrome.runtime.lastError) {} });
+    const count = tabBlockedCounts.get(tabId) || 0;
+    const badgeText = count > 0 ? (count > 999 ? '999+' : String(count)) : '';
+    chrome.action.setBadgeText({ tabId, text: badgeText }, () => { if (chrome.runtime.lastError) {} });
+    chrome.action.setBadgeBackgroundColor({ tabId, color: '#00b4d8' }, () => { if (chrome.runtime.lastError) {} });
+    if (typeof chrome.action.setBadgeTextColor === 'function') {
+      chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+    }
+    chrome.action.setTitle({ tabId, title: count > 0 ? `SpeedShield: ${count} ads & trackers blocked` : 'SpeedShield Protection: Active' }, () => { if (chrome.runtime.lastError) {} });
+  } catch (err) {}
+}
+
+// Update all open tabs and global default state
+async function updateAllTabsVisualStatus() {
+  try {
+    const { shield_enabled = true } = await chrome.storage.local.get(['shield_enabled']);
+    if (!shield_enabled) {
+      chrome.action.setIcon({ path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeText({ text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeBackgroundColor({ color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
+      if (typeof chrome.action.setBadgeTextColor === 'function') {
+        chrome.action.setBadgeTextColor({ color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      }
+      chrome.action.setTitle({ title: 'SpeedShield: Protection Disabled Globally' }, () => { if (chrome.runtime.lastError) {} });
+    } else {
+      chrome.action.setIcon({ path: ICONS_ACTIVE }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeText({ text: '' }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeBackgroundColor({ color: '#00b4d8' }, () => { if (chrome.runtime.lastError) {} });
+      if (typeof chrome.action.setBadgeTextColor === 'function') {
+        chrome.action.setBadgeTextColor({ color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      }
+      chrome.action.setTitle({ title: 'SpeedShield Protection: Active' }, () => { if (chrome.runtime.lastError) {} });
+    }
+
+    const tabs = await chrome.tabs.query({});
+    for (const tab of tabs) {
+      if (tab.id) {
+        await updateTabVisualStatus(tab.id, tab.url);
+      }
+    }
   } catch (e) {}
 }
 
-// Track blocked requests via DNR Feedback if available
+// Track blocked requests via DNR Feedback
 if (chrome.declarativeNetRequest && chrome.declarativeNetRequest.onRuleMatchedDebug) {
-  chrome.declarativeNetRequest.onRuleMatchedDebug.addListener((info) => {
-    const tabId = info.request.tabId;
-    if (tabId && tabId > 0) {
-      incrementTabCount(tabId, 1);
-    }
-  });
+  try {
+    chrome.declarativeNetRequest.onRuleMatchedDebug.addListener((info) => {
+      if (!info || !info.request) return;
+      const tabId = info.request.tabId;
+      if (tabId && tabId > 0) {
+        incrementTabCount(tabId, 1);
+      }
+    });
+  } catch (err) {
+    console.warn('[SpeedShield] onRuleMatchedDebug listener notice:', err.message);
+  }
 }
 
 let pendingBlockedIncrements = 0;
 let flushStorageTimer = null;
 
 function incrementTabCount(tabId, amount = 1) {
+  if (!tabId || tabId <= 0) return;
   const current = tabBlockedCounts.get(tabId) || 0;
   const updated = current + amount;
   tabBlockedCounts.set(tabId, updated);
-  updateBadge(tabId, updated);
+  updateTabVisualStatus(tabId);
 
   pendingBlockedIncrements += amount;
   if (!flushStorageTimer) {
@@ -334,11 +442,19 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   tabBlockedCounts.delete(tabId);
 });
 
+// Update status on tab switch
+chrome.tabs.onActivated.addListener((activeInfo) => {
+  if (activeInfo && activeInfo.tabId) {
+    updateTabVisualStatus(activeInfo.tabId);
+  }
+});
+
 // Synchronous, zero-delay tab navigation handler - NEVER blocks or stalls page loading!
-chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === 'loading' || changeInfo.url) {
     tabBlockedCounts.set(tabId, 0);
-    updateBadge(tabId, 0);
+    const url = changeInfo.url || (tab && tab.url);
+    updateTabVisualStatus(tabId, url);
   }
 });
 
@@ -461,6 +577,9 @@ async function syncWhitelistRules() {
   } catch (err) {
     console.error('[SpeedShield] Error updating session rules:', err.message);
   }
+
+  // Ensure all toolbar icons and tab badges reflect the updated rules/whitelist state
+  await updateAllTabsVisualStatus();
 }
 
 // Autonomous Filter Update Engine (Guarded from running concurrently)

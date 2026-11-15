@@ -99,6 +99,7 @@
   ],
   "permissions": [
     "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
     "storage",
     "alarms",
     "activeTab",
