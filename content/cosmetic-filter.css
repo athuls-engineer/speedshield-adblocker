@@ -90,7 +90,6 @@ shreddit-ad-post,
 shreddit-comment-tree-ad,
 shreddit-dynamic-ad-link,
 .promotedlink,
-.promoted,
 div[data-promoted="true"],
 div[data-ad="true"],
 aside[aria-label="Advertisement"],
@@ -398,8 +397,7 @@ div[data-a-target="sponsored-stream"],
 .channel-root__right-column [class*="ad-"],
 .video-player__overlay:has([data-a-target*="ad-"]),
 iframe[src*="amazon-adsystem.com"],
-iframe[src*="fls-na.amazon.com"],
-iframe[src*="amazon.com"] {
+iframe[src*="fls-na.amazon.com"] {
   display: none !important;
   visibility: hidden !important;
   width: 0 !important;
@@ -489,40 +487,24 @@ div[id^="usercentrics-"],
 #ccc-overlay,
 .ccc-notify,
 
-/* Generic & High-Prevalence Consent Modals */
+/* Generic & High-Prevalence Consent Banners (Non-blocking only) */
 [id*="cookie-banner" i],
 [class*="cookie-banner" i],
-[id*="cookie-consent" i],
-[class*="cookie-consent" i],
 [id*="cookie-notice" i],
 [class*="cookie-notice" i],
-[id*="cookie-popup" i],
-[class*="cookie-popup" i],
-[id*="cookie-modal" i],
-[class*="cookie-modal" i],
 [id*="cookie-bar" i],
 [class*="cookie-bar" i],
-[id*="consent-banner" i],
-[class*="consent-banner" i],
-[id*="consent-modal" i],
-[class*="consent-modal" i],
 [id*="gdpr-banner" i],
 [class*="gdpr-banner" i],
-[id*="gdpr-consent" i],
-[class*="gdpr-consent" i],
 div[aria-label*="cookie consent" i],
 div[aria-label*="cookie policy" i],
 
-/* Newsletter, Subscription & Push Notification Prompts */
-[id*="newsletter-modal" i],
-[class*="newsletter-popup" i],
-[class*="newsletter-modal" i],
+/* Push Notification Prompts */
 [id*="push-notification-modal" i],
 [class*="push-prompt" i],
 [id*="onesignal-slidedown-dialog"],
 #webpushr-prompt,
-#subscribers-prompt,
-.sp-modal-content {
+#subscribers-prompt {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
@@ -533,9 +515,7 @@ div[aria-label*="cookie policy" i],
   overflow: hidden !important;
 }
 
-/* Force body and document root scrolling when a cookie modal locks overflow */
-html[class*="cookie" i],
-body[class*="cookie" i],
+/* Force body and document root scrolling only when a known CMP modal locks overflow */
 html.didomi-popup-open,
 body.didomi-popup-open,
 body.has-cookie-banner,
@@ -547,22 +527,7 @@ html[class*="sp-message-open"] {
 
 
 
-/* ==========================================================================
-   Universal Google Ad Slot Container Collapser (Eliminates Blank Gap Rectangles)
-   ========================================================================== */
-div:has(> [id^="div-gpt-ad"]:only-child),
-div:has(> [id^="google_ads_"]:only-child),
-div:has(> [id^="ad-gpt-"]:only-child),
-div:has(> ins.adsbygoogle:only-child),
-div:has(> iframe[id^="google_ads_frame"]:only-child),
-div:has(> iframe[id^="aswift_"]:only-child) {
-  display: none !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  max-height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
+/* Note: Global div:has() rules intentionally omitted for zero layout-thrashing overhead across SPAs */
 
 
 

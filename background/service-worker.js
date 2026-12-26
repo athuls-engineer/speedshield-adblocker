@@ -105,7 +105,6 @@ const MODERN_COSMETIC_SELECTORS = [
   '[data-testid="ad-post"]',
   'shreddit-comment-tree-ad',
   '.promotedlink',
-  '.promoted',
   'aside[aria-label="Advertisement"]',
   '#advertisement-container',
   'reddit-sidebar-ad',
@@ -121,18 +120,32 @@ const MODERN_COSMETIC_SELECTORS = [
   'div[data-a-target="sponsored-stream"]',
   '.tw-premium-banner',
   '[data-a-target="side-nav-ad"]',
-  'iframe[src*="amazon-adsystem"]',
-  '[class*="cai-plus"]',
-  '[class*="plus-offer"]',
-  '[class*="promo-banner"]',
-  '[class*="banner-ad"]',
-  'div[data-testid*="ad-banner"]',
-  'a[href*="c.ai/plus"]',
-  'a[href*="character.ai/plus"]'
+  'iframe[src*="amazon-adsystem"]'
 ];
 
-// Per-tab blocked request tracker
+// Per-tab blocked request tracker & fast in-memory state cache (zero IPC stalls!)
 const tabBlockedCounts = new Map();
+const tabIconStates = new Map();
+const badgeUpdateTimers = new Map();
+let cachedShieldEnabled = true;
+let cachedWhitelist = [];
+
+chrome.storage.local.get(['shield_enabled', 'whitelist'], (res) => {
+  if (res) {
+    cachedShieldEnabled = res.shield_enabled !== false;
+    cachedWhitelist = res.whitelist || [];
+  }
+});
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+  if (changes.shield_enabled) {
+    cachedShieldEnabled = changes.shield_enabled.newValue !== false;
+  }
+  if (changes.whitelist) {
+    cachedWhitelist = changes.whitelist.newValue || [];
+  }
+});
 
 // Initialize on install or startup
 chrome.runtime.onInstalled.addListener(async (details) => {
@@ -300,71 +313,85 @@ const ICONS_PAUSED = {
   128: 'icons/icon_off128.png'
 };
 
-// Update Visual Icon & Badge Status for a specific tab
+// Update Visual Icon & Badge Status for a specific tab (uses in-memory cache for zero lag!)
 async function updateTabVisualStatus(tabId, url) {
   if (!tabId || tabId <= 0) return;
   try {
-    const { shield_enabled = true, whitelist = [] } = await chrome.storage.local.get(['shield_enabled', 'whitelist']);
+    const shield_enabled = cachedShieldEnabled;
+    const whitelist = cachedWhitelist;
 
     // 1. If shield is disabled globally
     if (!shield_enabled) {
-      chrome.action.setIcon({ tabId, path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
-      chrome.action.setBadgeText({ tabId, text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
-      chrome.action.setBadgeBackgroundColor({ tabId, color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
-      if (typeof chrome.action.setBadgeTextColor === 'function') {
-        chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      if (tabIconStates.get(tabId) !== 'off') {
+        tabIconStates.set(tabId, 'off');
+        chrome.action.setIcon({ tabId, path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
+        chrome.action.setBadgeBackgroundColor({ tabId, color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
+        if (typeof chrome.action.setBadgeTextColor === 'function') {
+          chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+        }
       }
+      chrome.action.setBadgeText({ tabId, text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
       chrome.action.setTitle({ tabId, title: 'SpeedShield: Protection Disabled Globally' }, () => { if (chrome.runtime.lastError) {} });
       return;
     }
 
-    // 2. Check if the tab domain is whitelisted
+    // 2. Check if the tab domain is whitelisted (only call tabs.get if URL not already known)
     let domain = '';
     let isWhitelisted = false;
-    if (url) {
-      try {
-        const u = new URL(url);
-        domain = u.hostname.toLowerCase();
-        if (domain && whitelist.includes(domain)) {
-          isWhitelisted = true;
-        }
-      } catch (e) {}
-    }
-    if (!domain) {
-      try {
-        const tab = await chrome.tabs.get(tabId);
-        if (tab && tab.url) {
-          const u = new URL(tab.url);
-          domain = u.hostname.toLowerCase();
-          if (domain && whitelist.includes(domain)) {
-            isWhitelisted = true;
+    if (whitelist.length > 0) {
+      if (url) {
+        try {
+          domain = new URL(url).hostname.toLowerCase();
+          if (domain && whitelist.includes(domain)) isWhitelisted = true;
+        } catch (e) {}
+      } else {
+        try {
+          const tab = await chrome.tabs.get(tabId);
+          if (tab && tab.url) {
+            domain = new URL(tab.url).hostname.toLowerCase();
+            if (domain && whitelist.includes(domain)) isWhitelisted = true;
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
     }
 
     if (isWhitelisted) {
-      chrome.action.setIcon({ tabId, path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
-      chrome.action.setBadgeText({ tabId, text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
-      chrome.action.setBadgeBackgroundColor({ tabId, color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
-      if (typeof chrome.action.setBadgeTextColor === 'function') {
-        chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      if (tabIconStates.get(tabId) !== 'off') {
+        tabIconStates.set(tabId, 'off');
+        chrome.action.setIcon({ tabId, path: ICONS_PAUSED }, () => { if (chrome.runtime.lastError) {} });
+        chrome.action.setBadgeBackgroundColor({ tabId, color: '#475569' }, () => { if (chrome.runtime.lastError) {} });
+        if (typeof chrome.action.setBadgeTextColor === 'function') {
+          chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+        }
       }
+      chrome.action.setBadgeText({ tabId, text: 'OFF' }, () => { if (chrome.runtime.lastError) {} });
       chrome.action.setTitle({ tabId, title: `SpeedShield: Protection Paused on ${domain}` }, () => { if (chrome.runtime.lastError) {} });
       return;
     }
 
     // 3. Protection Active on this tab!
-    chrome.action.setIcon({ tabId, path: ICONS_ACTIVE }, () => { if (chrome.runtime.lastError) {} });
+    if (tabIconStates.get(tabId) !== 'on') {
+      tabIconStates.set(tabId, 'on');
+      chrome.action.setIcon({ tabId, path: ICONS_ACTIVE }, () => { if (chrome.runtime.lastError) {} });
+      chrome.action.setBadgeBackgroundColor({ tabId, color: '#00b4d8' }, () => { if (chrome.runtime.lastError) {} });
+      if (typeof chrome.action.setBadgeTextColor === 'function') {
+        chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
+      }
+    }
     const count = tabBlockedCounts.get(tabId) || 0;
     const badgeText = count > 0 ? (count > 999 ? '999+' : String(count)) : '';
     chrome.action.setBadgeText({ tabId, text: badgeText }, () => { if (chrome.runtime.lastError) {} });
-    chrome.action.setBadgeBackgroundColor({ tabId, color: '#00b4d8' }, () => { if (chrome.runtime.lastError) {} });
-    if (typeof chrome.action.setBadgeTextColor === 'function') {
-      chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' }, () => { if (chrome.runtime.lastError) {} });
-    }
     chrome.action.setTitle({ tabId, title: count > 0 ? `SpeedShield: ${count} ads & trackers blocked` : 'SpeedShield Protection: Active' }, () => { if (chrome.runtime.lastError) {} });
   } catch (err) {}
+}
+
+function scheduleBadgeUpdate(tabId) {
+  if (badgeUpdateTimers.has(tabId)) return;
+  const timer = setTimeout(() => {
+    badgeUpdateTimers.delete(tabId);
+    updateTabVisualStatus(tabId);
+  }, 150);
+  badgeUpdateTimers.set(tabId, timer);
 }
 
 // Update all open tabs and global default state
@@ -421,7 +448,7 @@ function incrementTabCount(tabId, amount = 1) {
   const current = tabBlockedCounts.get(tabId) || 0;
   const updated = current + amount;
   tabBlockedCounts.set(tabId, updated);
-  updateTabVisualStatus(tabId);
+  scheduleBadgeUpdate(tabId);
 
   pendingBlockedIncrements += amount;
   if (!flushStorageTimer) {
@@ -440,6 +467,12 @@ function incrementTabCount(tabId, amount = 1) {
 // Clean up tab stats when closed
 chrome.tabs.onRemoved.addListener((tabId) => {
   tabBlockedCounts.delete(tabId);
+  tabIconStates.delete(tabId);
+  const t = badgeUpdateTimers.get(tabId);
+  if (t) {
+    clearTimeout(t);
+    badgeUpdateTimers.delete(tabId);
+  }
 });
 
 // Update status on tab switch

@@ -13,7 +13,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -30,7 +31,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -40,7 +42,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||googletagmanager.com^"
+      "urlFilter": "||googletagmanager.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -57,7 +67,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -74,7 +85,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -91,7 +103,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -108,7 +121,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -125,7 +139,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -142,7 +157,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -159,7 +175,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -176,7 +193,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -193,7 +211,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -210,7 +229,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -227,7 +247,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -244,7 +265,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -261,7 +283,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -278,7 +301,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -295,7 +319,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -312,7 +337,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -329,7 +355,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -346,7 +373,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -363,7 +391,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -380,7 +409,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -397,7 +427,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -414,7 +445,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -431,7 +463,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -448,7 +481,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -465,7 +499,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -482,7 +517,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -499,7 +535,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -516,7 +553,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -533,7 +571,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -550,7 +589,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -567,7 +607,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -584,7 +625,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -601,7 +643,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -618,7 +661,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -635,7 +679,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -652,7 +697,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -669,7 +715,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -686,7 +733,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -703,41 +751,8 @@
         "ping",
         "image",
         "other"
-      ]
-    }
-  },
-  {
-    "id": 2042,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||branch.io^",
-      "resourceTypes": [
-        "script",
-        "xmlhttprequest",
-        "ping",
-        "image",
-        "other"
-      ]
-    }
-  },
-  {
-    "id": 2043,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||app.link^",
-      "resourceTypes": [
-        "script",
-        "xmlhttprequest",
-        "ping",
-        "image",
-        "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -754,7 +769,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -771,7 +787,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -788,7 +805,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -805,7 +823,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -822,7 +841,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -839,7 +859,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -856,7 +877,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -873,7 +895,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -890,7 +913,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -907,7 +931,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -924,7 +949,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -941,7 +967,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -958,7 +985,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -975,7 +1003,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -992,7 +1021,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1009,7 +1039,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1026,7 +1057,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1043,7 +1075,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1060,7 +1093,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1077,7 +1111,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1094,7 +1129,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1111,7 +1147,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1128,7 +1165,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1145,7 +1183,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1162,7 +1201,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1179,7 +1219,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1196,7 +1237,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1213,7 +1255,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1230,7 +1273,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1247,7 +1291,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1264,7 +1309,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1281,7 +1327,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1298,7 +1345,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1315,7 +1363,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1332,7 +1381,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1349,7 +1399,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1366,7 +1417,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1383,7 +1435,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1398,7 +1451,8 @@
         "xmlhttprequest",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1415,7 +1469,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1432,7 +1487,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1449,7 +1505,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1466,7 +1523,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1483,7 +1541,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1500,7 +1559,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1517,7 +1577,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1534,7 +1595,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1551,7 +1613,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1568,7 +1631,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1585,7 +1649,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1602,7 +1667,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1619,7 +1685,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1636,7 +1703,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1653,7 +1721,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1670,7 +1739,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1687,24 +1757,8 @@
         "ping",
         "image",
         "other"
-      ]
-    }
-  },
-  {
-    "id": 2104,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||sift.com^",
-      "resourceTypes": [
-        "script",
-        "xmlhttprequest",
-        "ping",
-        "image",
-        "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1721,7 +1775,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1738,7 +1793,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1755,7 +1811,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1772,7 +1829,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1789,7 +1847,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1806,7 +1865,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1823,7 +1883,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1840,7 +1901,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1857,7 +1919,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1874,7 +1937,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1891,7 +1955,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1908,7 +1973,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1925,7 +1991,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1942,7 +2009,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1959,7 +2027,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1976,7 +2045,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -1993,7 +2063,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2010,7 +2081,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2027,7 +2099,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2044,7 +2117,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2061,7 +2135,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2078,7 +2153,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2095,7 +2171,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2112,7 +2189,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2129,7 +2207,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2146,7 +2225,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2163,7 +2243,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2180,7 +2261,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2197,7 +2279,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2214,7 +2297,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2231,7 +2315,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2248,7 +2333,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2265,7 +2351,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2282,7 +2369,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2299,7 +2387,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2316,7 +2405,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2333,7 +2423,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2350,7 +2441,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2367,7 +2459,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2385,7 +2478,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2403,7 +2497,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2421,7 +2516,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2439,7 +2535,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2454,7 +2551,8 @@
         "xmlhttprequest",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2471,7 +2569,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2488,7 +2587,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2505,7 +2605,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2522,7 +2623,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2539,7 +2641,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2556,7 +2659,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2573,7 +2677,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2590,7 +2695,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2607,7 +2713,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2624,7 +2731,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2641,7 +2749,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2658,7 +2767,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2675,7 +2785,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2692,7 +2803,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2709,7 +2821,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2726,7 +2839,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2743,7 +2857,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2760,7 +2875,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2777,7 +2893,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2794,7 +2911,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2811,7 +2929,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2828,7 +2947,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2845,7 +2965,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2862,7 +2983,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2879,7 +3001,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2896,7 +3019,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2913,7 +3037,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2930,24 +3055,8 @@
         "ping",
         "image",
         "other"
-      ]
-    }
-  },
-  {
-    "id": 2177,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||t.co^",
-      "resourceTypes": [
-        "script",
-        "xmlhttprequest",
-        "ping",
-        "image",
-        "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2964,7 +3073,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2981,7 +3091,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -2998,7 +3109,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3015,7 +3127,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3032,7 +3145,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3049,7 +3163,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3066,7 +3181,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3083,7 +3199,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3100,7 +3217,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3117,7 +3235,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3134,7 +3253,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3151,7 +3271,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3168,7 +3289,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3185,7 +3307,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3202,7 +3325,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3219,7 +3343,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3236,7 +3361,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3253,7 +3379,8 @@
         "ping",
         "image",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3271,7 +3398,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3289,7 +3417,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3307,7 +3436,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3325,7 +3455,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3343,7 +3474,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3361,7 +3493,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3379,7 +3512,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3397,7 +3531,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3415,7 +3550,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3433,7 +3569,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3451,7 +3588,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3469,7 +3607,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3487,7 +3626,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3505,7 +3645,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3523,7 +3664,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3541,7 +3683,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3559,7 +3702,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3577,7 +3721,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3595,7 +3740,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3613,7 +3759,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3631,7 +3778,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3649,7 +3797,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3667,7 +3816,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3685,7 +3835,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3703,7 +3854,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3721,7 +3873,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3739,7 +3892,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3757,7 +3911,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3775,7 +3930,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3793,7 +3949,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3811,7 +3968,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3829,7 +3987,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3847,7 +4006,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3865,7 +4025,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3883,7 +4044,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3901,7 +4063,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3919,7 +4082,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3937,7 +4101,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3955,7 +4120,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3973,7 +4139,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -3991,7 +4158,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -4009,7 +4177,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -4027,7 +4196,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -4045,7 +4215,8 @@
         "image",
         "ping",
         "other"
-      ]
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -4054,17 +4225,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||tagmanager.google.com^"
-    },
-    "id": 2240
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||www.googletagmanager.com^"
+      "urlFilter": "||www.googletagmanager.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2241
   },
@@ -4074,7 +4243,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||analytics.adobe.io^"
+      "urlFilter": "||analytics.adobe.io^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2242
   },
@@ -4084,7 +4261,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||metrics.adobe.com^"
+      "urlFilter": "||metrics.adobe.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2243
   },
@@ -4094,7 +4279,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||quantcast.com^"
+      "urlFilter": "||quantcast.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2244
   },
@@ -4104,7 +4297,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||static.cloudflareinsights.com^"
+      "urlFilter": "||static.cloudflareinsights.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2245
   },
@@ -4114,7 +4315,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||cloudflareinsights.com^"
+      "urlFilter": "||cloudflareinsights.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2246
   },
@@ -4124,37 +4333,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||app.posthog.com^"
-    },
-    "id": 2247
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||eu.posthog.com^"
-    },
-    "id": 2248
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||us.i.posthog.com^"
-    },
-    "id": 2249
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||rudderstack.com^"
+      "urlFilter": "||rudderstack.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2250
   },
@@ -4164,7 +4351,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||cdn.rudderlabs.com^"
+      "urlFilter": "||cdn.rudderlabs.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2251
   },
@@ -4174,7 +4369,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||snowplowanalytics.com^"
+      "urlFilter": "||snowplowanalytics.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2252
   },
@@ -4184,7 +4387,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||tracker.snowplowanalytics.com^"
+      "urlFilter": "||tracker.snowplowanalytics.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2253
   },
@@ -4194,7 +4405,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||fingerprintjs.com^"
+      "urlFilter": "||fingerprintjs.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2254
   },
@@ -4204,7 +4423,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||cdn.permutive.com^"
+      "urlFilter": "||cdn.permutive.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2255
   },
@@ -4214,7 +4441,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||onetag-sys.com^"
+      "urlFilter": "||onetag-sys.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2256
   },
@@ -4224,7 +4459,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||pippio.com^"
+      "urlFilter": "||pippio.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2257
   },
@@ -4234,7 +4477,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||id5-sync.com^"
+      "urlFilter": "||id5-sync.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2258
   },
@@ -4244,7 +4495,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||prod.uidapi.com^"
+      "urlFilter": "||prod.uidapi.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2259
   },
@@ -4254,17 +4513,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||bnc.lt^"
-    },
-    "id": 2260
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||wzrkt.com^"
+      "urlFilter": "||wzrkt.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2261
   },
@@ -4274,27 +4531,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ingest.sentry.io^"
-    },
-    "id": 2262
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||o0.ingest.sentry.io^"
-    },
-    "id": 2263
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||bam-cell.nr-data.net^"
+      "urlFilter": "||bam-cell.nr-data.net^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2264
   },
@@ -4304,7 +4549,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||cdn.lr-ingest.com^"
+      "urlFilter": "||cdn.lr-ingest.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2265
   },
@@ -4314,7 +4567,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||r.lr-ingest.com^"
+      "urlFilter": "||r.lr-ingest.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2266
   },
@@ -4324,22 +4585,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||graph.facebook.com^",
-      "excludedInitiatorDomains": [
-        "facebook.com",
-        "instagram.com",
-        "messenger.com"
-      ]
-    },
-    "id": 2267
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||tr.facebook.com^"
+      "urlFilter": "||tr.facebook.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2268
   },
@@ -4349,33 +4603,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||graph.instagram.com^",
-      "excludedInitiatorDomains": [
-        "instagram.com"
-      ]
-    },
-    "id": 2269
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||i.instagram.com^",
-      "excludedInitiatorDomains": [
-        "instagram.com"
-      ]
-    },
-    "id": 2270
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||ads.snapchat.com^"
+      "urlFilter": "||ads.snapchat.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2271
   },
@@ -4385,7 +4621,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||sc-analytics.appspot.com^"
+      "urlFilter": "||sc-analytics.appspot.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2272
   },
@@ -4395,7 +4639,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads-api.x.com^"
+      "urlFilter": "||ads-api.x.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2273
   },
@@ -4405,7 +4657,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||analytics.x.com^"
+      "urlFilter": "||analytics.x.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2274
   },
@@ -4415,7 +4675,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads.x.com^"
+      "urlFilter": "||ads.x.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2275
   },
@@ -4425,7 +4693,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||pixel.redditmedia.com^"
+      "urlFilter": "||pixel.redditmedia.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2276
   },
@@ -4435,7 +4711,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||d.reddit.com^"
+      "urlFilter": "||d.reddit.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2277
   },
@@ -4445,7 +4729,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||mon.byteoversea.com^"
+      "urlFilter": "||mon.byteoversea.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2278
   },
@@ -4455,7 +4747,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||mcs-va.tiktokv.com^"
+      "urlFilter": "||mcs-va.tiktokv.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2279
   },
@@ -4465,7 +4765,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||mon.tiktokv.com^"
+      "urlFilter": "||mon.tiktokv.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2280
   },
@@ -4475,7 +4783,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||analytics.pinterest.com^"
+      "urlFilter": "||analytics.pinterest.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2281
   },
@@ -4485,17 +4801,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||widgets.pinterest.com^"
-    },
-    "id": 2282
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||pixel.quora.com^"
+      "urlFilter": "||pixel.quora.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2283
   },
@@ -4505,7 +4819,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||qevents.quora.com^"
+      "urlFilter": "||qevents.quora.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2284
   },
@@ -4515,7 +4837,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||px.srvcs.tumblr.com^"
+      "urlFilter": "||px.srvcs.tumblr.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2285
   },
@@ -4525,7 +4855,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads.vk.com^"
+      "urlFilter": "||ads.vk.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2286
   },
@@ -4535,7 +4873,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||vk.com/rtrg^"
+      "urlFilter": "||vk.com/rtrg^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2287
   },
@@ -4545,7 +4891,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ad.mail.ru^"
+      "urlFilter": "||ad.mail.ru^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2288
   },
@@ -4555,7 +4909,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||top-fwz1.mail.ru^"
+      "urlFilter": "||top-fwz1.mail.ru^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2289
   },
@@ -4565,7 +4927,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||advertising.apple.com^"
+      "urlFilter": "||advertising.apple.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2290
   },
@@ -4575,7 +4945,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||metrics.apple.com^"
+      "urlFilter": "||metrics.apple.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2291
   },
@@ -4585,7 +4963,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||xp.apple.com^"
+      "urlFilter": "||xp.apple.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2292
   },
@@ -4595,7 +4981,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||open.oneplus.net^"
+      "urlFilter": "||open.oneplus.net^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2293
   },
@@ -4605,7 +4999,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads.huawei.com^"
+      "urlFilter": "||ads.huawei.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2294
   },
@@ -4615,7 +5017,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||globalapi.ad.xiaomi.com^"
+      "urlFilter": "||globalapi.ad.xiaomi.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2295
   },
@@ -4625,7 +5035,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||tracking.miui.com^"
+      "urlFilter": "||tracking.miui.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2296
   },
@@ -4635,7 +5053,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||adlog.vivo.com^"
+      "urlFilter": "||adlog.vivo.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2297
   },
@@ -4645,7 +5071,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads-api.vivo.com^"
+      "urlFilter": "||ads-api.vivo.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2298
   },
@@ -4655,7 +5089,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||a.lenovo.com^"
+      "urlFilter": "||a.lenovo.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2299
   },
@@ -4665,7 +5107,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||us.info.lgsmartad.com^"
+      "urlFilter": "||us.info.lgsmartad.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2300
   },
@@ -4675,7 +5125,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||us.ibs.lgappstv.com^"
+      "urlFilter": "||us.ibs.lgappstv.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2301
   },
@@ -4685,7 +5143,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ad.lgappstv.com^"
+      "urlFilter": "||ad.lgappstv.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2302
   },
@@ -4695,7 +5161,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||info.lgsmartad.com^"
+      "urlFilter": "||info.lgsmartad.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2303
   },
@@ -4705,7 +5179,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ngfts.lge.com^"
+      "urlFilter": "||ngfts.lge.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2304
   },
@@ -4715,7 +5197,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||yumenetworks.com^"
+      "urlFilter": "||yumenetworks.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2305
   },
@@ -4725,7 +5215,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||smartclip.com^"
+      "urlFilter": "||smartclip.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2306
   },
@@ -4735,7 +5233,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||settings-win.data.microsoft.com^"
+      "urlFilter": "||settings-win.data.microsoft.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2307
   },
@@ -4745,7 +5251,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||vortex.data.microsoft.com^"
+      "urlFilter": "||vortex.data.microsoft.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2308
   },
@@ -4755,7 +5269,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||vortex-win.data.microsoft.com^"
+      "urlFilter": "||vortex-win.data.microsoft.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2309
   },
@@ -4765,7 +5287,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||watson.telemetry.microsoft.com^"
+      "urlFilter": "||watson.telemetry.microsoft.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2310
   },
@@ -4775,7 +5305,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||telemetry.microsoft.com^"
+      "urlFilter": "||telemetry.microsoft.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2311
   },
@@ -4785,7 +5323,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||browser.events.data.msn.com^"
+      "urlFilter": "||browser.events.data.msn.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2312
   },
@@ -4795,7 +5341,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||device-metrics-us.amazon.com^"
+      "urlFilter": "||device-metrics-us.amazon.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2313
   },
@@ -4805,7 +5359,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||device-metrics-us-2.amazon.com^"
+      "urlFilter": "||device-metrics-us-2.amazon.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2314
   },
@@ -4815,7 +5377,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||mads-eu.amazon.com^"
+      "urlFilter": "||mads-eu.amazon.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2315
   },
@@ -4825,7 +5395,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||logs.roku.com^"
+      "urlFilter": "||logs.roku.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2316
   },
@@ -4835,7 +5413,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads.roku.com^"
+      "urlFilter": "||ads.roku.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2317
   },
@@ -4845,7 +5431,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||amoeba.web.roku.com^"
+      "urlFilter": "||amoeba.web.roku.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2318
   },
@@ -4855,7 +5449,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||ads.vizio.com^"
+      "urlFilter": "||ads.vizio.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2319
   },
@@ -4865,7 +5467,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||tvinteractive.tv^"
+      "urlFilter": "||tvinteractive.tv^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2320
   },
@@ -4875,7 +5485,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||tvpixel.com^"
+      "urlFilter": "||tvpixel.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2321
   },
@@ -4885,47 +5503,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||firebase-settings.crashlytics.com^"
-    },
-    "id": 2322
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||events.launchdarkly.com^"
-    },
-    "id": 2323
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||clientstream.launchdarkly.com^"
-    },
-    "id": 2324
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||list-manage.com^"
-    },
-    "id": 2325
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||track.hubspot.com^"
+      "urlFilter": "||track.hubspot.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2326
   },
@@ -4935,7 +5521,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||munchkin.marketo.net^"
+      "urlFilter": "||munchkin.marketo.net^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2327
   },
@@ -4945,17 +5539,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||click.mailchimp.com^"
-    },
-    "id": 2328
-  },
-  {
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "||static.klaviyo.com^"
+      "urlFilter": "||static.klaviyo.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2329
   },
@@ -4965,7 +5557,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||a.klaviyo.com^"
+      "urlFilter": "||a.klaviyo.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     },
     "id": 2330
   },
@@ -4976,7 +5576,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||www.redditstatic.com/ads^"
+      "urlFilter": "||www.redditstatic.com/ads^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -4986,7 +5594,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||cdn.imrworldwide.com^"
+      "urlFilter": "||cdn.imrworldwide.com^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     }
   },
   {
@@ -4996,7 +5612,15 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "||idsync.drawbrid.ge^"
+      "urlFilter": "||idsync.drawbrid.ge^",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "image",
+        "other"
+      ],
+      "domainType": "thirdParty"
     }
   }
 ]

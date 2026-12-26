@@ -205,123 +205,120 @@
   } catch (e) {}
 
   // ==========================================================================
-  // SECTION 2: Universal Telemetry Silencer & Fetch Interceptor
-  // Drops tracking loops on Reddit & Twitch without touching core application APIs
+  // SECTION 2: Targeted Telemetry Silencer & Fetch Interceptor
+  // ONLY wraps fetch / sendBeacon on Reddit, Twitch, and YouTube.
+  // All other 99.9% of websites run 100% pure native Chrome fetch & sendBeacon!
   // ==========================================================================
   const isReddit = (window.location.hostname || '').includes('reddit.com');
   const isTwitch = (window.location.hostname || '').includes('twitch.tv');
   const isYouTubeHost = (window.location.hostname || '').includes('youtube.com');
 
-  // 1. Silent Beacon Interception
-  try {
-    const hookBeacon = function(target) {
-      if (!target || typeof target.sendBeacon !== 'function') return;
-      const originalSendBeacon = target.sendBeacon;
-      target.sendBeacon = makeNative(function(url, data) {
-        const u = String(url || '').toLowerCase();
-        if (
-          u.includes('telemetry') ||
-          u.includes('analytics') ||
-          u.includes('events.reddit.com') ||
-          u.includes('spade.twitch.tv')
-        ) {
-          return true; // Return true so tracking scripts think data was dispatched successfully
-        }
-        return originalSendBeacon.apply(this, arguments);
-      }, 'sendBeacon');
-    };
+  if (isReddit || isTwitch) {
+    try {
+      const hookBeacon = function(target) {
+        if (!target || typeof target.sendBeacon !== 'function') return;
+        const originalSendBeacon = target.sendBeacon;
+        target.sendBeacon = makeNative(function(url, data) {
+          const u = String(url || '').toLowerCase();
+          if (
+            u.includes('events.reddit.com') ||
+            u.includes('spade.twitch.tv')
+          ) {
+            return true;
+          }
+          return originalSendBeacon.apply(this, arguments);
+        }, 'sendBeacon');
+      };
 
-    if (typeof Navigator !== 'undefined' && Navigator.prototype) {
-      hookBeacon(Navigator.prototype);
-    }
-    if (typeof navigator !== 'undefined') {
-      hookBeacon(navigator);
-    }
-  } catch (e) {}
+      if (typeof Navigator !== 'undefined' && Navigator.prototype) {
+        hookBeacon(Navigator.prototype);
+      }
+    } catch (e) {}
+  }
 
-  // 2. Global fetch() Interceptor (Zero-Latency Native Passthrough)
-  const originalFetch = window.fetch;
-  window.fetch = makeNative(function(...args) {
-    const rawUrl = args[0];
-    const url = typeof rawUrl === 'string' ? rawUrl : (rawUrl && typeof rawUrl === 'object' && rawUrl.url ? rawUrl.url : '');
-    const options = args[1] || {};
+  if (isReddit || isTwitch || isYouTubeHost) {
+    const originalFetch = window.fetch;
+    window.fetch = makeNative(function(...args) {
+      const rawUrl = args[0];
+      const url = typeof rawUrl === 'string' ? rawUrl : (rawUrl && typeof rawUrl === 'object' && rawUrl.url ? rawUrl.url : '');
+      const options = args[1] || {};
 
-    // Reddit Telemetry: Return immediate mock 200 OK to prevent retry flooding
-    if (isReddit && (url.includes('svc/events') || url.includes('preload-head') || url.includes('events.reddit.com'))) {
-      return Promise.resolve(new Response('{"data":{"success":true}}', {
-        status: 200,
-        statusText: 'OK',
-        headers: { 'Content-Type': 'application/json' }
-      }));
-    }
+      // Reddit Telemetry: Return immediate mock 200 OK to prevent retry flooding
+      if (isReddit && (url.includes('svc/events') || url.includes('preload-head') || url.includes('events.reddit.com'))) {
+        return Promise.resolve(new Response('{"data":{"success":true}}', {
+          status: 200,
+          statusText: 'OK',
+          headers: { 'Content-Type': 'application/json' }
+        }));
+      }
 
-    // Reddit GraphQL Telemetry & Ad Tracking Operations
-    if (isReddit && url.includes('gql.reddit.com')) {
-      try {
-        const bodyStr = typeof options.body === 'string' ? options.body : '';
-        if (
-          bodyStr.includes('Telemetry') ||
-          bodyStr.includes('LogEvent') ||
-          bodyStr.includes('AdImpression') ||
-          bodyStr.includes('Track')
-        ) {
-          return Promise.resolve(new Response('{"data":{"success":true}}', {
-            status: 200,
-            statusText: 'OK',
-            headers: { 'Content-Type': 'application/json' }
-          }));
-        }
-      } catch (e) {}
-    }
-
-    // Twitch GraphQL Telemetry & Ad Operations
-    if (isTwitch && url.includes('gql.twitch.tv')) {
-      try {
-        const bodyStr = typeof options.body === 'string' ? options.body : '';
-        if (
-          bodyStr.includes('ClientSideAdEventHandling') ||
-          bodyStr.includes('Commercial') ||
-          bodyStr.includes('CommercialBreak') ||
-          bodyStr.includes('AdBreak') ||
-          bodyStr.includes('ShowAd') ||
-          bodyStr.includes('WatchTrack') ||
-          bodyStr.includes('VideoPlayer_Ad') ||
-          bodyStr.includes('AdEligibility') ||
-          bodyStr.includes('GetAdProperties') ||
-          bodyStr.includes('StripedAd') ||
-          bodyStr.includes('Spade')
-        ) {
-          return Promise.resolve(new Response(JSON.stringify([{ data: { success: true } }]), {
-            status: 200,
-            statusText: 'OK',
-            headers: { 'Content-Type': 'application/json' }
-          }));
-        }
-      } catch (e) {}
-    }
-
-    // YouTube Native Ad Pruning on player & next endpoints
-    if (isYouTubeHost && (url.includes('/youtubei/v1/player') || url.includes('/youtubei/v1/next'))) {
-      return originalFetch.apply(this, args).then(async (response) => {
+      // Reddit GraphQL Telemetry & Ad Tracking Operations
+      if (isReddit && url.includes('gql.reddit.com')) {
         try {
-          const clone = response.clone();
-          const json = await clone.json();
-          pruneYouTubeAdData(json);
+          const bodyStr = typeof options.body === 'string' ? options.body : '';
+          if (
+            bodyStr.includes('Telemetry') ||
+            bodyStr.includes('LogEvent') ||
+            bodyStr.includes('AdImpression') ||
+            bodyStr.includes('Track')
+          ) {
+            return Promise.resolve(new Response('{"data":{"success":true}}', {
+              status: 200,
+              statusText: 'OK',
+              headers: { 'Content-Type': 'application/json' }
+            }));
+          }
+        } catch (e) {}
+      }
 
-          return new Response(JSON.stringify(json), {
-            status: response.status,
-            statusText: response.statusText,
-            headers: response.headers
-          });
-        } catch (e) {
-          return response;
-        }
-      });
-    }
+      // Twitch GraphQL Telemetry & Ad Operations
+      if (isTwitch && url.includes('gql.twitch.tv')) {
+        try {
+          const bodyStr = typeof options.body === 'string' ? options.body : '';
+          if (
+            bodyStr.includes('ClientSideAdEventHandling') ||
+            bodyStr.includes('Commercial') ||
+            bodyStr.includes('CommercialBreak') ||
+            bodyStr.includes('AdBreak') ||
+            bodyStr.includes('ShowAd') ||
+            bodyStr.includes('WatchTrack') ||
+            bodyStr.includes('VideoPlayer_Ad') ||
+            bodyStr.includes('AdEligibility') ||
+            bodyStr.includes('GetAdProperties') ||
+            bodyStr.includes('StripedAd') ||
+            bodyStr.includes('Spade')
+          ) {
+            return Promise.resolve(new Response(JSON.stringify([{ data: { success: true } }]), {
+              status: 200,
+              statusText: 'OK',
+              headers: { 'Content-Type': 'application/json' }
+            }));
+          }
+        } catch (e) {}
+      }
 
-    // 100% native zero-overhead passthrough for all standard web traffic
-    return originalFetch.apply(this, args);
-  }, 'fetch');
+      // YouTube Native Ad Pruning on player & next endpoints
+      if (isYouTubeHost && (url.includes('/youtubei/v1/player') || url.includes('/youtubei/v1/next'))) {
+        return originalFetch.apply(this, args).then(async (response) => {
+          try {
+            const clone = response.clone();
+            const json = await clone.json();
+            pruneYouTubeAdData(json);
+
+            return new Response(JSON.stringify(json), {
+              status: response.status,
+              statusText: response.statusText,
+              headers: response.headers
+            });
+          } catch (e) {
+            return response;
+          }
+        });
+      }
+
+      return originalFetch.apply(this, args);
+    }, 'fetch');
+  }
 
   // ==========================================================================
   // SECTION 3: YouTube Zero-Latency Native Ad Killer & Fast-Forward Engine

@@ -151,7 +151,6 @@
       '[data-testid="ad-post"]',
       'shreddit-comment-tree-ad',
       '.promotedlink',
-      '.promoted',
       'aside[aria-label="Advertisement"]',
       '#advertisement-container',
       'reddit-sidebar-ad',
@@ -182,14 +181,7 @@
       'iframe[src*="adnxs.com"]',
       '.fc-ab-root',
       '.adblock-overlay',
-      '#adblock-notice',
-      '[class*="cai-plus"]',
-      '[class*="plus-offer"]',
-      '[class*="promo-banner"]',
-      '[class*="banner-ad"]',
-      'div[data-testid*="ad-banner"]',
-      'a[href*="c.ai/plus"]',
-      'a[href*="character.ai/plus"]'
+      '#adblock-notice'
     ];
 
     const ALL_SELECTORS = Array.from(new Set([...BASE_SELECTORS, ...dynamicSelectors]));
@@ -258,7 +250,7 @@
       // 2. Twitch Specific Layout & Ad Element Purge
       if (isTwitch) {
         const twitchAds = root.querySelectorAll(
-          '.stream-display-ad__wrapper, .tw-ad-container, [data-a-target="video-ad-countdown"], [data-a-target="video-ad-label"], [data-a-target="ax-overlay"], [data-test-selector="sad-overlay"], [data-a-target="player-overlay-ad"], div[data-a-target="sponsored-stream"], .tw-premium-banner, [data-a-target="side-nav-ad"], iframe[src*="amazon-adsystem"], iframe[src*="amazon"]'
+          '.stream-display-ad__wrapper, .tw-ad-container, [data-a-target="video-ad-countdown"], [data-a-target="video-ad-label"], [data-a-target="ax-overlay"], [data-test-selector="sad-overlay"], [data-a-target="player-overlay-ad"], div[data-a-target="sponsored-stream"], .tw-premium-banner, [data-a-target="side-nav-ad"], iframe[src*="amazon-adsystem"]'
         );
         for (let i = 0; i < twitchAds.length; i++) {
           const ad = twitchAds[i];
@@ -293,32 +285,21 @@
 
       }
 
-      // 4. Generic Empty Ad Placeholder Sweeper (Protected from YouTube core and chat apps)
+      // 4. Generic Empty Ad Placeholder Sweeper (Strict explicit ad labels only — never collapses SPA layout containers)
       if (!isYouTube) {
-        // Only evaluate empty placeholder collapsing once document is complete
-        // (prevents collapsing dynamic React/Vue/Angular containers before components mount)
-        const isPageComplete = document.readyState === 'complete';
-
         const wrappers = root.querySelectorAll(
           '[class^="ad-container"], [class*=" ad-container"], [class*="-ad-container"], ' +
-          '[class^="ad-wrapper"], [class*=" ad-wrapper"], [class*="-ad-wrapper"], ' +
           '[class^="ad-slot"], [class*=" ad-slot"], [class*="-ad-slot"], ' +
-          '[class*="ad-banner"], [class*="banner-ad"], [class*="ad-placement"], ' +
-          '[class*="promo-banner"], [class*="cai-plus"], [class*="plus-offer"]'
+          '[class^="ad-placement"], [class*=" ad-placement"]'
         );
         for (let i = 0; i < wrappers.length; i++) {
           const w = wrappers[i];
           if (w.dataset.speedshieldPurged) continue;
-          // Never hide message bubbles, inputs, interactive controls, or forms
           if (w.closest('[data-testid*="chat-message"], [class*="message"], [class*="bubble"]')) continue;
-          if (w.querySelector('input, button, select, textarea, form, canvas')) continue;
+          if (w.querySelector('input, button, select, textarea, form, canvas, img, picture, video, svg')) continue;
 
-          const text = (w.textContent || '').trim();
-          const isExplicitAdLabel = text.toLowerCase() === 'advertisement' || text.toLowerCase() === 'sponsored';
-          // If empty, verify it doesn't contain legitimate images or user content, AND only collapse if page is complete
-          const isEmptyPlaceholder = isPageComplete && text === '' && !w.querySelector('img, picture, svg, video, a:not([href*="plus"])');
-
-          if (isExplicitAdLabel || isEmptyPlaceholder) {
+          const text = (w.textContent || '').trim().toLowerCase();
+          if (text === 'advertisement' || text === 'sponsored') {
             w.dataset.speedshieldPurged = 'true';
             w.style.setProperty('display', 'none', 'important');
             w.style.setProperty('height', '0px', 'important');
@@ -411,12 +392,19 @@
       }, { passive: true });
     }
 
-    // Throttled high-performance requestAnimationFrame scheduler (prevents layout thrashing)
+    // Throttled high-performance incremental DOM purge (only scans newly added subtrees!)
     let purgeScheduled = false;
     let lastPurgeTime = 0;
-    const PURGE_THROTTLE_MS = 120; // 120ms debounce during heavy DOM mutation bursts to preserve CPU for page rendering
+    const pendingRoots = new Set();
+    const PURGE_THROTTLE_MS = 180;
 
-    function scheduleBatchedPurge() {
+    function scheduleBatchedPurge(nodes) {
+      if (nodes) {
+        for (let i = 0; i < nodes.length && pendingRoots.size < 40; i++) {
+          const n = nodes[i];
+          if (n && n.nodeType === 1) pendingRoots.add(n);
+        }
+      }
       if (purgeScheduled) return;
       purgeScheduled = true;
       const now = performance.now();
@@ -425,20 +413,30 @@
         requestAnimationFrame(() => {
           purgeScheduled = false;
           lastPurgeTime = performance.now();
-          purgeAdElements(document);
+          if (pendingRoots.size >= 40) {
+            pendingRoots.clear();
+            purgeAdElements(document);
+          } else if (pendingRoots.size > 0) {
+            pendingRoots.forEach((node) => {
+              if (node.isConnected) purgeAdElements(node);
+            });
+            pendingRoots.clear();
+          }
           if (isYouTube) handleVideoAds();
         });
       }, delay);
     }
 
-    // Dynamic MutationObserver with batched frame updates for silky smooth scrolling
+    // Dynamic MutationObserver with incremental subtree updates for zero SPA lag
     const observer = new MutationObserver((mutations) => {
+      const added = [];
       for (let i = 0; i < mutations.length; i++) {
-        if (mutations[i].addedNodes.length > 0) {
-          scheduleBatchedPurge();
-          break;
+        const list = mutations[i].addedNodes;
+        for (let j = 0; j < list.length; j++) {
+          if (list[j].nodeType === 1) added.push(list[j]);
         }
       }
+      if (added.length > 0) scheduleBatchedPurge(added);
     });
 
     if (document.documentElement) {
